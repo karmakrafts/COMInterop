@@ -69,7 +69,7 @@ public class IVectorView(
     public val size: Int
         get() = memScoped {
             val value = alloc<uint32_tVar>()
-            GetSize(address, value.ptr)
+            val _ = GetSize(address, value.ptr)
             value.value.toInt()
         }
 
