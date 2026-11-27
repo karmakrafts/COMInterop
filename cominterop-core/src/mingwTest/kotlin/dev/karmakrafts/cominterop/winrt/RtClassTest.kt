@@ -47,7 +47,7 @@ class RtClassTest : ComTest() {
 
     @Test
     fun unregisteredWinrtClassCannotBeActivated() {
-        assertFailsWith<IllegalArgumentException> {
+        assertFailsWith<IllegalStateException> {
             UnregisteredRtClass.activate<IPropertySet, _, _>(IPropertySet)
         }
     }

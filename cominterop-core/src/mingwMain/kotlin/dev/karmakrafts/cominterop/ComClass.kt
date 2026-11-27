@@ -77,6 +77,6 @@ public fun <I : ComInterface<T>, T : ComInterfaceType, C : ComClass<T>> C.new(
     check(result == S_OK) {
         "COM object instantiation failed with CoCreateInstance: 0x${result.toHexString()}"
     }
-    obj.init(requireNotNull(address.value) { "Could not create COM object for class ${this@new}" })
+    obj.init(checkNotNull(address.value) { "Could not create COM object for class ${this@new}" })
     obj
 }
