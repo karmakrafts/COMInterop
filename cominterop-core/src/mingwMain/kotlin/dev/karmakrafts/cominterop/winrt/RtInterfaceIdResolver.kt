@@ -176,7 +176,9 @@ public object RtInterfaceIdResolver {
             .mapNotNull(parts.value!!::get)
             .map(ComRuntime::getString)
         // @formatter:on
-        parts.value?.let(ComBase.CoTaskMemFree::invoke)
+        parts.value?.let { parts ->
+            ComBase.CoTaskMemFree(parts)
+        }
         partsList
     }
 

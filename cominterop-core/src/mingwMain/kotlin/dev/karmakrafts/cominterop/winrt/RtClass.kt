@@ -60,8 +60,10 @@ public fun <I : RtInterface<T>, C : RtClass, T : RtInterfaceType> C.activate(typ
         val name = hstring(rtTypeName)
         if (ComBase.RoGetActivationFactory(name, iid.ptr, address.ptr) != S_OK) {
             // If RoGetActivationFactory fails, we hope that the default activation provides the right interface
-            ComBase.RoActivateInstance(name, address.ptr)
+            check(ComBase.RoActivateInstance(name, address.ptr) == S_OK) {
+                "Could not activate RT class '$rtTypeName'"
+            }
         }
-        obj.init(requireNotNull(address.value) { "Could not activate RT class '$rtTypeName'" })
+        obj.init(checkNotNull(address.value) { "Could not activate RT class '$rtTypeName'" })
         obj
     }

@@ -47,9 +47,9 @@ public object ComRuntime {
     /**
      * Initializes COM and WinRT for the current thread in multi-threaded mode.
      */
-    public fun init() {
-        ComBase.CoInitializeEx(null, COINIT_MULTITHREADED)
-        ComBase.RoInitialize(ComBase.RO_INIT_MULTITHREADED)
+    public fun init(): Boolean {
+        return ComBase.CoInitializeEx(null, COINIT_MULTITHREADED) == S_OK
+            && ComBase.RoInitialize(ComBase.RO_INIT_MULTITHREADED) == S_OK
     }
 
     /**
@@ -150,7 +150,7 @@ public object ComRuntime {
      */
     public fun guidToString(guid: GUID): String = memScoped {
         val ptr = alloc<LPOLESTRVar>()
-        ComBase.StringFromCLSID(guid.ptr, ptr.ptr)
+        val _ = ComBase.StringFromCLSID(guid.ptr, ptr.ptr)
         val result = requireNotNull(ptr.value).toKStringFromUtf16()
         ComBase.CoTaskMemFree(ptr.value!!)
         result
