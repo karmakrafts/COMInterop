@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [1.4.0]
+
 ### Added
 
 - Unit tests for basic COM APIs
