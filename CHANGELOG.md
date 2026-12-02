@@ -7,9 +7,9 @@
 ### Changed
 
 - Updated to Gradle 9.9.3
-- Updated to Kotlin 2.5.0-RC2
+- Updated to Kotlin 2.5.0
 - Updated to Dokka 2.3.0
-- Updated to Karma Conventions 1.23.0.329-SNAPSHOT
+- Updated to Karma Conventions 1.23.0
 - Updated to NMCP 1.6.2
 
 ## [1.3.0]
